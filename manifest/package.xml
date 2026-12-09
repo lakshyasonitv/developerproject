@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+	<types>
+		<members>*</members>
+		<name>ApprovalProcess</name>
+	</types>
+	<types>
+		<members>Client_Manager__c</members>
+		<members>Work_Statement__c</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>*</members>
+		<name>CustomTab</name>
+	</types>
+	<types>
+		<members>work_statement_auto_submit</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>work_statement_user_access</members>
+		<name>PermissionSet</name>
+	</types>
+	<version>68.0</version>
+</Package>
