@@ -1,0 +1,7 @@
+<aura:component
+    implements="lightning:actionOverride,force:hasRecordId"
+    access="global">
+
+    <c:consultantForm recordId="{!v.recordId}" />
+
+</aura:component>

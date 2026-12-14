@@ -1,0 +1,46 @@
+<template>
+    <lightning-card title="Consultant Form">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-record-edit-form
+                object-api-name="Consultant__c"
+                record-id={recordId}
+                onsuccess={handleSuccess}>
+
+                <lightning-messages>
+                </lightning-messages>
+
+                <lightning-input-field field-name="First_Name__c">
+                </lightning-input-field>
+
+                <lightning-input-field field-name="Last_Name__c">
+                </lightning-input-field>
+
+                <lightning-input-field field-name="DOB__c">
+                </lightning-input-field>
+
+                <lightning-input-field field-name="Gender__c">
+                </lightning-input-field>
+
+                <lightning-input-field field-name="Email__c">
+                </lightning-input-field>
+
+                <lightning-input-field field-name="Married__c">
+                </lightning-input-field>
+
+                <lightning-input-field field-name="Education__c">
+                </lightning-input-field>
+
+                <lightning-button
+                    type="submit"
+                    label="Save"
+                    variant="brand">
+                </lightning-button>
+
+            </lightning-record-edit-form>
+
+        </div>
+
+    </lightning-card>
+</template>

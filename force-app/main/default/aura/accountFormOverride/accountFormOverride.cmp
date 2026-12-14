@@ -1,0 +1,7 @@
+<aura:component
+    implements="lightning:actionOverride,force:hasRecordId,lightning:hasPageReference"
+    access="global">
+
+    <c:accountForm recordId="{!v.recordId}" />
+
+</aura:component>
