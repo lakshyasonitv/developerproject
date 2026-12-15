@@ -46,3 +46,13 @@ $RECYCLE.BIN/
 **/__pycache__/
 **/.venv/
 **/venv/
+
+# Exercise 8 - Temporary bulk import test data
+/employers.csv
+/employers_*.csv
+
+# Salesforce Bulk API job results
+/750*-success-records.csv
+/750*-failed-records.csv
+/750*-unprocessed-records.csv
+

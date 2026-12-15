@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Search employers with server-side filtering, sorting and pagination</description>
+    <label>Employer Search</label>
+    <lwcComponent>employerSearch</lwcComponent>
+    <motif>Custom93: Shopping Cart</motif>
+</CustomTab>

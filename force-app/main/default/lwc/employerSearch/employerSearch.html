@@ -1,0 +1,106 @@
+<template>
+    <lightning-card title="Employer Search">
+
+        <div class="slds-p-around_medium">
+
+            <div class="slds-grid slds-gutters">
+
+                <div class="slds-col">
+                    <lightning-input
+                        label="Name"
+                        name="name"
+                        onchange={handleChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col">
+                    <lightning-combobox
+                        label="Domain"
+                        name="domain"
+                        value={domain}
+                        options={domainOptions}
+                        onchange={handleChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col">
+                    <lightning-input
+                        label="Industry"
+                        name="industry"
+                        onchange={handleChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col">
+                    <lightning-input
+                        label="Billing City"
+                        name="city"
+                        onchange={handleChange}>
+                    </lightning-input>
+                </div>
+
+            </div>
+
+            <div class="slds-m-vertical_medium">
+                <lightning-button
+                    label="Search"
+                    variant="brand"
+                    onclick={handleSearch}
+                    disabled={isLoading}>
+                </lightning-button>
+            </div>
+
+            <lightning-datatable
+                key-field="Id"
+                data={records}
+                columns={columns}
+                hide-checkbox-column
+                sorted-by={sortBy}
+                sorted-direction={sortDirection}
+                onsort={handleSort}
+                onrowaction={handleRowAction}
+                is-loading={isLoading}>
+            </lightning-datatable>
+
+            <div class="slds-grid slds-grid_align-spread slds-m-top_medium">
+
+                <lightning-button-group>
+                    <lightning-button
+                        label="First"
+                        name="first"
+                        onclick={handlePage}
+                        disabled={disablePrevious}>
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Previous"
+                        name="previous"
+                        onclick={handlePage}
+                        disabled={disablePrevious}>
+                    </lightning-button>
+                </lightning-button-group>
+
+                <span>Page {pageNumber} of {totalPages}</span>
+
+                <lightning-button-group>
+                    <lightning-button
+                        label="Next"
+                        name="next"
+                        onclick={handlePage}
+                        disabled={disableNext}>
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Last"
+                        name="last"
+                        onclick={handlePage}
+                        disabled={disableNext}>
+                    </lightning-button>
+                </lightning-button-group>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+</template>
