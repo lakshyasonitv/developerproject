@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <apiVersion>68.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Achievement Timeline</masterLabel>
+
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+
+    <targetConfigs>
+
+        <targetConfig targets="lightning__RecordPage">
+
+            <property name="title"
+                type="String"
+                label="Title"
+                default="Achievements"/>
+
+            <property name="objectApiName"
+                type="String"
+                label="Object (Legacy - Ignore)"
+                datasource="Achievement__c,Review_Feedback__c"
+                default="Achievement__c"/>
+
+            <property name="timelineObject"
+                type="String"
+                label="Timeline Object"
+                datasource="Achievement__c,Review_Feedback__c"
+                default="Achievement__c"/>
+
+            <property name="recordTypeName"
+                type="String"
+                label="Record Type Developer Name"/>
+
+            <property name="dateField"
+                type="String"
+                label="Date Field API Name"
+                default="Date__c"/>
+
+            <property name="headerFieldSet"
+                type="String"
+                label="Header Field Set"
+                datasource="apex://AchievementFieldSetPicklist"
+                default="Achievement_Header"/>
+
+            <property name="scoresFieldSet"
+                type="String"
+                label="Scores Field Set"
+                datasource="apex://AchievementFieldSetPicklist"
+                default="Achievement_Scores"/>
+
+            <property name="detailsFieldSet"
+                type="String"
+                label="Details Field Set"
+                datasource="apex://AchievementFieldSetPicklist"
+                default="Achievement_Details"/>
+
+            <property name="sortOrder"
+                type="String"
+                label="Sort Order"
+                datasource="DESC,ASC"
+                default="DESC"/>
+
+            <property name="showYearlyAverages"
+                type="Boolean"
+                label="Show Yearly Average Ratings"
+                default="false"/>
+
+            <property name="showRatings"
+                type="Boolean"
+                label="Show Individual Ratings"
+                default="false"/>
+
+            <property name="showAchievementCount"
+                type="Boolean"
+                label="Show Achievement Count"
+                default="false"/>
+
+            <property name="showNewAchievement"
+                type="Boolean"
+                label="Show New Achievement Button"
+                default="false"/>
+
+        </targetConfig>
+
+    </targetConfigs>
+
+</LightningComponentBundle>

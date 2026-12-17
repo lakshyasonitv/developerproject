@@ -1,0 +1,32 @@
+<apex:page controller="TalentReviewPDFSaveController"
+    lightningStylesheets="true"
+    showHeader="true">
+
+    <apex:form>
+
+        <apex:pageMessages/>
+
+        <apex:pageBlock title="Save Profile PDF">
+
+            <p>
+                Save the Consultant Profile PDF
+                to this Talent Review record?
+            </p>
+
+            <apex:pageBlockButtons location="bottom">
+
+                <apex:commandButton
+                    value="Save PDF"
+                    action="{!savePDF}"/>
+
+                <apex:commandButton
+                    value="Cancel"
+                    action="{!backToRecord}"/>
+
+            </apex:pageBlockButtons>
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>

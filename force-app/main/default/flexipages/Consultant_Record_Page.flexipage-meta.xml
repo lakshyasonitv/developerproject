@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
     <flexiPageRegions>
+        <name>header</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -49,6 +53,66 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Gender__c</fieldItem>
                 <identifier>RecordGenderField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Years_of_Experience__c</fieldItem>
+                <identifier>RecordYears_of_Experience__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Certifications__c</fieldItem>
+                <identifier>RecordCertifications__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Placements__c</fieldItem>
+                <identifier>RecordPlacements__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Feedback_Count__c</fieldItem>
+                <identifier>RecordFeedback_Count__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Total_Rating__c</fieldItem>
+                <identifier>RecordTotal_Rating__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Average_Rating__c</fieldItem>
+                <identifier>RecordAverage_Rating__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-Consultant-Details-Column1</name>
@@ -138,7 +202,59 @@
                 <identifier>ConsultantDetailsSection</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>detailsFieldSet</name>
+                    <value>Achievement_Details</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>headerFieldSet</name>
+                    <value>Achievement_Header</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>scoresFieldSet</name>
+                    <value>Achievement_Scores</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortOrder</name>
+                    <value>DESC</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Achievements</value>
+                </componentInstanceProperties>
+                <componentName>achievementTimeline</componentName>
+                <identifier>c_achievementTimeline</identifier>
+            </componentInstance>
+        </itemInstances>
         <name>main</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>2</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>fieldSetName</name>
+                    <value>Consultant_Summary</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showHeader</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Consultant Summary</value>
+                </componentInstanceProperties>
+                <componentName>consultantSummary</componentName>
+                <identifier>c_consultantSummary</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>sidebar</name>
         <type>Region</type>
     </flexiPageRegions>
     <masterLabel>Consultant Record Page</masterLabel>

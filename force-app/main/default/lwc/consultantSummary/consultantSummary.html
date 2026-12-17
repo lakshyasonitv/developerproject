@@ -1,0 +1,45 @@
+<template>
+
+    <lightning-card>
+
+        <template lwc:if={showHeader}>
+            <h2 class="slds-text-heading_small slds-p-around_medium">
+                {title}
+            </h2>
+        </template>
+
+        <template lwc:if={isLoading}>
+            <lightning-spinner
+                alternative-text="Loading">
+            </lightning-spinner>
+        </template>
+
+        <template lwc:if={error}>
+            <p class="slds-text-color_error slds-p-around_medium">
+                {error}
+            </p>
+        </template>
+
+        <div class="slds-grid slds-wrap slds-p-around_medium">
+
+            <template for:each={fields} for:item="field">
+
+                <div key={field.apiName} class={columnClass}>
+
+                    <p class="slds-text-color_weak">
+                        {field.label}
+                    </p>
+
+                    <p class="slds-text-heading_small">
+                        {field.value}
+                    </p>
+
+                </div>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+
+</template>

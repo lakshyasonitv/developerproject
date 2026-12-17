@@ -1,0 +1,327 @@
+<template>
+
+    <lightning-card title={title}>
+
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh"
+            onclick={handleRefresh}
+            disabled={isLoading}>
+        </lightning-button-icon>
+
+        <template lwc:if={isLoading}>
+            <lightning-spinner alternative-text="Loading">
+            </lightning-spinner>
+        </template>
+
+        <template lwc:if={error}>
+            <p class="slds-text-color_error slds-p-around_medium">
+                {error}
+            </p>
+        </template>
+
+        <template lwc:elseif={hasRecords}>
+
+            <lightning-accordion
+                active-section-name={activeYear}
+                onsectiontoggle={handleSectionToggle}>
+
+                <template for:each={groups} for:item="group">
+
+                    <lightning-accordion-section
+                        key={group.year}
+                        name={group.year}
+                        label={group.label}>
+
+                        <!-- Yearly averages -->
+
+                        <template lwc:if={showYearlyAverages}>
+
+                            <div class="slds-box slds-theme_shade slds-m-bottom_medium">
+
+                                <h3 class="slds-text-heading_small slds-m-bottom_small">
+                                    Yearly Average Ratings
+                                </h3>
+
+                                <div class="slds-grid">
+
+                                    <template for:each={group.averages} for:item="rating">
+
+                                        <div key={rating.label}
+                                            class="slds-col slds-size_1-of-5 slds-text-align_center">
+
+                                            <p>{rating.label}</p>
+                                            <p class="slds-text-heading_medium">
+                                                {rating.value}
+                                            </p>
+
+                                        </div>
+
+                                    </template>
+
+                                </div>
+
+                            </div>
+
+                        </template>
+
+                        <!-- Records -->
+
+                        <template for:each={group.records} for:item="record">
+
+                            <div key={record.id}
+                                class="slds-box slds-m-bottom_small">
+
+                                <!-- Achievement count -->
+
+                                <template lwc:if={showAchievementCount}>
+                                    <div class="slds-text-align_right">
+
+                                        <lightning-badge
+                                            label={record.achievementCount}>
+                                        </lightning-badge>
+
+                                        <span class="slds-m-left_x-small">
+                                            Achievements
+                                        </span>
+
+                                    </div>
+                                </template>
+
+                                <!-- Header -->
+
+                                <template lwc:if={record.hasHeader}>
+
+                                    <div class="slds-grid slds-wrap">
+
+                                        <template for:each={record.header} for:item="field">
+
+                                            <div key={field.apiName}
+                                                class="slds-col slds-p-around_small">
+
+                                                <p class="slds-text-color_weak">
+                                                    {field.label}
+                                                </p>
+
+                                                <template lwc:if={field.isName}>
+                                                    <a href={record.url}>
+                                                        {field.value}
+                                                    </a>
+                                                </template>
+
+                                                <template lwc:else>
+                                                    <p>{field.value}</p>
+                                                </template>
+
+                                            </div>
+
+                                        </template>
+
+                                    </div>
+
+                                </template>
+
+                                <!-- Individual ratings -->
+
+                                <template lwc:if={showRatings}>
+
+                                    <div class="slds-grid slds-border_top slds-border_bottom">
+
+                                        <template for:each={record.ratings} for:item="rating">
+
+                                            <div key={rating.label}
+                                                class="slds-col slds-size_1-of-4 slds-p-around_small slds-text-align_center">
+
+                                                <p>{rating.label}</p>
+                                                <p class="slds-text-heading_large">
+                                                    {rating.value}
+                                                </p>
+
+                                            </div>
+
+                                        </template>
+
+                                    </div>
+
+                                </template>
+
+                                <!-- Achievement scores -->
+
+                                <template lwc:if={record.hasScores}>
+
+                                    <div class="slds-grid slds-wrap slds-border_top">
+
+                                        <template for:each={record.scores} for:item="field">
+
+                                            <div key={field.apiName}
+                                                class="slds-col slds-size_1-of-2 slds-p-around_small">
+
+                                                <p class="slds-text-color_weak">
+                                                    {field.label}
+                                                </p>
+
+                                                <p>{field.value}</p>
+
+                                            </div>
+
+                                        </template>
+
+                                    </div>
+
+                                </template>
+
+                                <!-- Details and comments -->
+
+                                <template for:each={record.details} for:item="field">
+
+                                    <div key={field.apiName}
+                                        class="slds-p-around_small">
+
+                                        <span class="slds-text-color_weak">
+                                            {field.label}
+                                        </span>
+
+                                        <template lwc:if={field.helpText}>
+                                            <lightning-helptext content={field.helpText}>
+                                            </lightning-helptext>
+                                        </template>
+
+                                        <template lwc:if={field.isName}>
+                                            <p>
+                                                <a href={record.url}>
+                                                    {field.value}
+                                                </a>
+                                            </p>
+                                        </template>
+
+                                        <template lwc:else>
+                                            <p>{field.value}</p>
+                                        </template>
+
+                                    </div>
+
+                                </template>
+
+                                <!-- New Achievement button -->
+
+                                <template lwc:if={showNewAchievement}>
+
+                                    <div class="slds-text-align_right slds-p-around_small">
+
+                                        <lightning-button
+                                            label="New Achievement"
+                                            icon-name="utility:add"
+                                            data-id={record.id}
+                                            onclick={openModal}>
+                                        </lightning-button>
+
+                                    </div>
+
+                                </template>
+
+                            </div>
+
+                        </template>
+
+                    </lightning-accordion-section>
+
+                </template>
+
+            </lightning-accordion>
+
+        </template>
+
+        <template lwc:elseif={showEmptyMessage}>
+            <p class="slds-p-around_medium">
+                No records found.
+            </p>
+        </template>
+
+    </lightning-card>
+
+    <!-- New Achievement modal -->
+
+    <template lwc:if={showModal}>
+
+        <section role="dialog"
+            aria-modal="true"
+            aria-label="New Achievement"
+            class="slds-modal slds-fade-in-open">
+
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">
+                        New Achievement
+                    </h2>
+                </header>
+
+                <lightning-record-edit-form
+                    object-api-name="Achievement__c"
+                    onsubmit={handleSubmit}
+                    onsuccess={handleSuccess}
+                    onerror={handleError}>
+
+                    <div class="slds-modal__content slds-p-around_medium">
+
+                        <lightning-messages></lightning-messages>
+
+                        <lightning-input-field
+                            field-name="Consultant__c"
+                            value={consultantId}
+                            disabled>
+                        </lightning-input-field>
+
+                        <lightning-input-field
+                            field-name="Feedback__c"
+                            value={selectedFeedbackId}
+                            disabled>
+                        </lightning-input-field>
+
+                        <lightning-input-field field-name="Date__c">
+                        </lightning-input-field>
+
+                        <lightning-input-field field-name="Pillars__c">
+                        </lightning-input-field>
+
+                        <lightning-input-field field-name="Assessment__c">
+                        </lightning-input-field>
+
+                        <lightning-input-field field-name="Details__c">
+                        </lightning-input-field>
+
+                        <lightning-input-field field-name="Note__c">
+                        </lightning-input-field>
+
+                    </div>
+
+                    <footer class="slds-modal__footer">
+
+                        <lightning-button
+                            label="Cancel"
+                            onclick={closeModal}
+                            disabled={isSaving}>
+                        </lightning-button>
+
+                        <lightning-button
+                            class="slds-m-left_small"
+                            label="Save"
+                            variant="brand"
+                            type="submit"
+                            disabled={isSaving}>
+                        </lightning-button>
+
+                    </footer>
+
+                </lightning-record-edit-form>
+
+            </div>
+
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+
+    </template>
+
+</template>

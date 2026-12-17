@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Rating__c</fullName>
+    <label>Total Rating</label>
+    <summarizedField>Review_Feedback__c.Overall_Rating__c</summarizedField>
+    <summaryFilterItems>
+        <field>Review_Feedback__c.RecordTypeId</field>
+        <operation>equals</operation>
+        <value>Employer Feedback</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Review_Feedback__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Submitted</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Review_Feedback__c.Consultant__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>
